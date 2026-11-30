@@ -1,0 +1,13 @@
+meta:
+  environment: python
+  toolchain:
+    name: pip
+    version: "3.12"
+
+build:
+  requirementsPath: backend/requirements.txt
+
+run:
+  command: python3 backend/run.py
+  containerPort: 8000
+  persistenceMount: /data

@@ -1,0 +1,18 @@
+[project]
+name = "rapper-backend"
+version = "0.1.0"
+description = "Backend API, persistence layer, and MCP bridge for Rapper collaborative AI board"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+prod = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "pydantic>=2.10.0",
+  "httpx>=0.28.0",
+  "python-multipart>=0.0.18",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
