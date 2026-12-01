@@ -25,6 +25,8 @@ from .db import (
     save_workspace_snapshot,
 )
 
+from .mcp_endpoint import handle_mcp
+
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 
 MIME_OVERRIDES = {
@@ -112,6 +114,9 @@ def make_handler(settings: Settings):
         def do_GET(self) -> None:
             parsed = urlparse(self.path)
             path = parsed.path
+            if path == "/mcp":
+                handle_mcp(self, settings)
+                return
 
             if path == "/api/health":
                 self._send_json(
@@ -187,6 +192,9 @@ def make_handler(settings: Settings):
 
         def do_POST(self) -> None:
             path = urlparse(self.path).path
+            if path == "/mcp":
+                handle_mcp(self, settings)
+                return
             try:
                 body = self._read_json()
             except ValueError:
